@@ -1,0 +1,11 @@
+columna,tipo,longitud,acepta_nulos,descripcion
+id,integer,,NO,Identificador interno del cliente. Generado por el sistema.
+nombre,character varying,100,YES,Nombre completo. Dato personal identificador directo.
+rfc,character varying,13,YES,RFC del cliente. Dato personal. Uso: facturación. Cambios auditados en auditoria.cambios_clientes.
+segmento,character varying,20,YES,Segmento comercial asignado al cliente. Dato de clasificación de negocio.
+correo,character varying,150,YES,Correo de contacto. Dato personal. Uso: notificaciones al cliente.
+telefono,character varying,20,YES,Teléfono de contacto. Dato personal. Uso: comunicación comercial y soporte.
+edad,integer,,YES,Edad en años cumplidos. Dato personal. Uso: analítica agregada.
+ciudad,character varying,100,YES,Ciudad de residencia del cliente. Dato demográfico. Uso: segmentación y envíos.
+codigo_postal,character varying,10,YES,Código postal del domicilio. Dato geográfico. Uso: facturación y logística.
+fecha_alta,date,,YES,Fecha de registro del cliente en el sistema. Dato operativo.
