@@ -1,0 +1,10 @@
+ id_evento |            momento            | usuario_sesion |        aplicacion        | operacion | id_cliente 
+-----------+-------------------------------+----------------+--------------------------+-----------+------------
+         7 | 2026-11-29 05:46:17.430957+00 | postgres       | psql                     | INSERT    |          2
+         6 | 2026-11-29 05:46:17.430957+00 | postgres       | psql                     | INSERT    |          1
+         5 | 2026-11-17 09:03:11.651493+00 | postgres       | pgAdmin 4 - CONN:6334492 | UPDATE    |          3
+         3 | 2026-11-17 09:00:12.150876+00 | postgres       | pgAdmin 4 - CONN:6334492 | UPDATE    |          3
+         2 | 2026-11-17 08:55:55.698303+00 | app_ventas     | app-ventas-web           | UPDATE    |          3
+         1 | 2026-11-17 08:55:35.622741+00 | postgres       | pgAdmin 4 - CONN:6334492 | INSERT    |          3
+(6 rows)
+

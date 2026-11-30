@@ -1,0 +1,121 @@
+2026-11-29 05:44:02.835 GMT [6984] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: INSERT INTO clientes (nombre, correo, telefono, rfc, edad, ciudad, codigo_postal) VALUES
+	('Ana Lopez', 'ANA.LOPEZ@example.test', '6671234567', 'LOAA850315AB', 41, 'Culiacan', '80000'),
+	('Jorge DÂ¡az', 'sin-correo', '667', NULL, -3, 'CuliacÂ n', '8000');
+2026-11-29 05:44:02.853 GMT [6984] user=postgres db=comercial app=psql client=::1 ERROR:  no existe la columna Â«correoÂ» en la relaciÃ³n Â«clientesÂ» en carÃ¡cter 31
+2026-11-29 05:44:02.853 GMT [6984] user=postgres db=comercial app=psql client=::1 SENTENCIA:  INSERT INTO clientes (nombre, correo, telefono, rfc, edad, ciudad, codigo_postal) VALUES
+	('Ana Lopez', 'ANA.LOPEZ@example.test', '6671234567', 'LOAA850315AB', 41, 'Culiacan', '80000'),
+	('Jorge DÂ¡az', 'sin-correo', '667', NULL, -3, 'CuliacÂ n', '8000');
+2026-11-29 05:45:38.021 GMT [6984] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: ALTER TABLE clientes
+	  ADD COLUMN IF NOT EXISTS correo VARCHAR(150),
+	  ADD COLUMN IF NOT EXISTS telefono VARCHAR(20),
+	  ADD COLUMN IF NOT EXISTS edad INTEGER,
+	  ADD COLUMN IF NOT EXISTS ciudad VARCHAR(100),
+	  ADD COLUMN IF NOT EXISTS codigo_postal VARCHAR(10),
+	  ADD COLUMN IF NOT EXISTS fecha_alta DATE DEFAULT CURRENT_DATE;
+2026-11-29 05:45:39.085 GMT [6984] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: UPDATE clientes SET correo = 'ana.lopez@example.test' WHERE nombre ILIKE 'Ana L%';
+2026-11-29 05:46:17.431 GMT [6984] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: INSERT INTO clientes (nombre, correo, telefono, rfc, edad, ciudad, codigo_postal) VALUES
+	('Ana Lopez', 'ANA.LOPEZ@example.test', '6671234567', 'LOAA850315AB', 41, 'Culiacan', '80000'),
+	('Jorge DÂ¡az', 'sin-correo', '667', NULL, -3, 'CuliacÂ n', '8000');
+2026-11-29 05:48:01.289 GMT [21920] user= db= app= client= LOG:  empezando checkpoint: time
+2026-11-29 05:48:03.286 GMT [21920] user= db= app= client= LOG:  checkpoint completo: escritos 18 búfers (0.1%); 0 archivos WAL añadidos, 0 eliminados, 0 reciclados; write=1.890 s, sync=0.067 s, total=2.005 s; archivos sincronizados=17, más largo=0.019 s, promedio=0.004 s; distancia=40 kB, estimación=2441 kB; lsn=0/2ADE390, lsn de redo=0/2ADE338
+2026-11-29 06:31:41.613 GMT [16176] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51916
+2026-11-29 06:31:49.026 GMT [2716] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51917
+2026-11-29 06:31:49.065 GMT [2716] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-29 06:31:49.065 GMT [2716] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-29 06:31:49.074 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON TABLE clientes IS 'Clientes de Comercializadora Norte. Propietario: Gerencia Comercial. Custodio: DBA. ClasificaciÃƒÂ³n: confidencial (contiene datos personales).';
+2026-11-29 06:31:49.112 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.id IS 'Identificador interno del cliente. Generado por el sistema.';
+2026-11-29 06:31:49.115 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.nombre IS 'Nombre completo. Dato personal identificador directo.';
+2026-11-29 06:31:49.117 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.correo IS 'Correo de contacto. Dato personal. Uso: notificaciones al cliente.';
+2026-11-29 06:31:49.120 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.telefono IS 'TelÃƒÂ©fono de contacto. Dato personal. Uso: comunicaciÃƒÂ³n comercial y soporte.';
+2026-11-29 06:31:49.123 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.rfc IS 'RFC del cliente. Dato personal. Uso: facturaciÃƒÂ³n. Cambios auditados en auditoria.cambios_clientes.';
+2026-11-29 06:31:49.126 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.edad IS 'Edad en aÃƒÂ±os cumplidos. Dato personal. Uso: analÃƒÂ­tica agregada.';
+2026-11-29 06:31:49.128 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.ciudad IS 'Ciudad de residencia del cliente. Dato demogrÃƒÂ¡fico. Uso: segmentaciÃƒÂ³n y envÃƒÂ­os.';
+2026-11-29 06:31:49.130 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.codigo_postal IS 'CÃƒÂ³digo postal del domicilio. Dato geogrÃƒÂ¡fico. Uso: facturaciÃƒÂ³n y logÃƒÂ­stica.';
+2026-11-29 06:31:49.133 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.fecha_alta IS 'Fecha de registro del cliente en el sistema. Dato operativo.';
+2026-11-29 06:31:49.136 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.segmento IS 'Segmento comercial asignado al cliente. Dato de clasificaciÃƒÂ³n de negocio.';
+2026-11-29 06:32:59.760 GMT [2716] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:01:10.758 usuario=postgres base=comercial host=::1 port=51917
+2026-11-29 06:33:08.915 GMT [22224] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51931
+2026-11-29 06:33:15.499 GMT [23524] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51937
+2026-11-29 06:33:15.532 GMT [23524] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-29 06:33:15.532 GMT [23524] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-29 06:33:15.598 GMT [23524] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.123 usuario=postgres base=comercial host=::1 port=51937
+2026-11-29 06:33:43.799 GMT [19444] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51940
+2026-11-29 06:33:47.841 GMT [12668] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=51941
+2026-11-29 06:33:47.879 GMT [12668] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-29 06:33:47.879 GMT [12668] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-29 06:33:48.000 GMT [12668] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.186 usuario=postgres base=comercial host=::1 port=51941
+2026-11-29 06:34:46.053 GMT [21920] user= db= app= client= LOG:  empezando checkpoint: time
+2026-11-29 06:34:46.901 GMT [21920] user= db= app= client= LOG:  checkpoint completo: escritos 8 búfers (0.0%); 0 archivos WAL añadidos, 0 eliminados, 0 reciclados; write=0.773 s, sync=0.042 s, total=0.848 s; archivos sincronizados=6, más largo=0.016 s, promedio=0.007 s; distancia=20 kB, estimación=2199 kB; lsn=0/2AE36F0, lsn de redo=0/2AE3698
+2026-11-29 06:44:18.912 GMT [2392] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=52047
+2026-11-29 06:44:23.647 GMT [12912] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=52048
+2026-11-29 06:44:23.688 GMT [12912] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-29 06:44:23.688 GMT [12912] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-29 06:44:28.205 GMT [12912] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:04.582 usuario=postgres base=comercial host=::1 port=52048
+2026-11-29 06:44:46.908 GMT [21920] user= db= app= client= LOG:  empezando checkpoint: time
+2026-11-29 06:44:54.123 GMT [21920] user= db= app= client= LOG:  checkpoint completo: escritos 66 búfers (0.4%); 0 archivos WAL añadidos, 0 eliminados, 0 reciclados; write=7.133 s, sync=0.043 s, total=7.216 s; archivos sincronizados=16, más largo=0.007 s, promedio=0.003 s; distancia=455 kB, estimación=2025 kB; lsn=0/2B7C1F0, lsn de redo=0/2B554C0
+2026-11-30 04:07:24.524 GMT [14112] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54766
+2026-11-30 04:07:28.628 GMT [7400] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54767
+2026-11-30 04:07:28.644 GMT [7400] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:07:28.644 GMT [7400] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:07:28.678 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: CREATE SCHEMA IF NOT EXISTS gobierno;
+2026-11-30 04:07:28.691 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: REVOKE ALL ON SCHEMA gobierno FROM PUBLIC;
+2026-11-30 04:07:28.693 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: CREATE TABLE IF NOT EXISTS gobierno.solicitudes_cambio (
+	    folio            TEXT PRIMARY KEY,
+	    descripcion      TEXT NOT NULL,
+	    solicitado_por   TEXT NOT NULL,
+	    aprobado_por     TEXT,
+	    ambiente         TEXT NOT NULL CHECK (ambiente IN ('desarrollo', 'pruebas', 'produccion')),
+	    fecha_aprobacion TIMESTAMPTZ,
+	    ventana_inicio   TIMESTAMPTZ,
+	    ventana_fin      TIMESTAMPTZ
+	);
+2026-11-30 04:07:28.759 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON TABLE gobierno.solicitudes_cambio IS 'Registro de solicitudes de cambio en la base comercial. Propietario: ComitÃƒÂ© de cambios. Custodio: DBA. Evidencia de POL-06.';
+2026-11-30 04:07:28.770 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: INSERT INTO gobierno.solicitudes_cambio VALUES
+	('CAM-2026-014', 'Agregar columna canal_alta a clientes', 'Gerencia Comercial',
+	 'ComitÃƒÂ© de cambios', 'produccion', now() - interval '1 day',
+	 now() - interval '5 minutes', now() + interval '1 hour')
+	ON CONFLICT (folio) DO NOTHING;
+2026-11-30 04:07:28.774 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: ALTER TABLE clientes ADD COLUMN IF NOT EXISTS canal_alta VARCHAR(20);
+2026-11-30 04:07:28.776 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  sentencia: COMMENT ON COLUMN clientes.canal_alta IS 'Canal por el que se registrÃƒÂ³ el cliente. Cambio CAM-2026-014.';
+2026-11-30 04:07:28.852 GMT [7400] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.237 usuario=postgres base=comercial host=::1 port=54767
+2026-11-30 04:10:34.260 GMT [3704] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54793
+2026-11-30 04:10:37.549 GMT [10132] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54795
+2026-11-30 04:10:37.565 GMT [10132] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:10:37.565 GMT [10132] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:10:37.588 GMT [10132] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.052 usuario=postgres base=comercial host=::1 port=54795
+2026-11-30 04:10:46.738 GMT [4012] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54796
+2026-11-30 04:10:50.029 GMT [22548] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54797
+2026-11-30 04:10:50.045 GMT [22548] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:10:50.045 GMT [22548] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:10:50.074 GMT [22548] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.057 usuario=postgres base=comercial host=::1 port=54797
+2026-11-30 04:10:58.995 GMT [22488] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54798
+2026-11-30 04:11:02.060 GMT [10232] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54799
+2026-11-30 04:11:02.076 GMT [10232] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:11:02.076 GMT [10232] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:11:02.082 GMT [10232] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.037 usuario=postgres base=comercial host=::1 port=54799
+2026-11-30 04:11:11.040 GMT [16988] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54804
+2026-11-30 04:11:14.547 GMT [3868] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54805
+2026-11-30 04:11:14.564 GMT [3868] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:11:14.564 GMT [3868] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:11:14.570 GMT [3868] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.036 usuario=postgres base=comercial host=::1 port=54805
+2026-11-30 04:11:22.512 GMT [16064] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54810
+2026-11-30 04:11:25.828 GMT [7972] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54811
+2026-11-30 04:11:25.846 GMT [7972] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:11:25.846 GMT [7972] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:11:25.874 GMT [7972] user=postgres db=comercial app=psql client=::1 ERROR:  secuencia de bytes no vÃ¡lida para codificaciÃ³n Â«UTF8Â»: 0xfa
+2026-11-30 04:11:25.874 GMT [7972] user=postgres db=comercial app=psql client=::1 SENTENCIA:  SELECT replace(pg_read_file(pg_current_logfile()), '<REDACTED>', '<REDACTED>')
+2026-11-30 04:11:25.878 GMT [7972] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.064 usuario=postgres base=comercial host=::1 port=54811
+2026-11-30 04:11:32.710 GMT [20144] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54812
+2026-11-30 04:11:36.127 GMT [3808] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54814
+2026-11-30 04:11:36.143 GMT [3808] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:11:36.143 GMT [3808] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+2026-11-30 04:11:36.154 GMT [3808] user=postgres db=comercial app=psql client=::1 ERROR:  secuencia de bytes no vÃ¡lida para codificaciÃ³n Â«UTF8Â»: 0xfa
+2026-11-30 04:11:36.154 GMT [3808] user=postgres db=comercial app=psql client=::1 SENTENCIA:  SELECT replace(pg_read_file(pg_current_logfile()), '<REDACTED>', '<REDACTED>')
+2026-11-30 04:11:36.158 GMT [3808] user=postgres db=comercial app=psql client=::1 LOG:  desconexiÃ³n: duraciÃ³n de sesiÃ³n: 0:00:00.043 usuario=postgres base=comercial host=::1 port=54814
+2026-11-30 04:11:54.693 GMT [21920] user= db= app= client= LOG:  empezando checkpoint: time
+2026-11-30 04:12:03.643 GMT [21920] user= db= app= client= LOG:  checkpoint completo: escritos 80 búfers (0.5%); 0 archivos WAL añadidos, 0 eliminados, 0 reciclados; write=8.842 s, sync=0.087 s, total=8.951 s; archivos sincronizados=39, más largo=0.003 s, promedio=0.003 s; distancia=320 kB, estimación=1854 kB; lsn=0/2BA5550, lsn de redo=0/2BA54C0
+2026-11-30 04:13:09.239 GMT [10668] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54824
+2026-11-30 04:13:12.393 GMT [9872] user=[desconocido] db=[desconocido] app=[desconocido] client=::1 LOG:  conexión recibida: host=::1 port=54825
+2026-11-30 04:13:12.409 GMT [9872] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autenticada: identidad=«postgres» método=scram-sha-256 (C:/Program Files/PostgreSQL/17/data/pg_hba.conf:117)
+2026-11-30 04:13:12.409 GMT [9872] user=postgres db=comercial app=[desconocido] client=::1 LOG:  conexión autorizada: usuario=postgres base_de_datos=comercial nombre_de_aplicación=psql
+
