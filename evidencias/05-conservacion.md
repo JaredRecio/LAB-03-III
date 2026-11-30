@@ -1,0 +1,32 @@
+## LAB-03 — Políticas prácticas, gobierno de datos y evidencias
+_Gestión de seguridad y desempeño de bases de datos_
+
+**Jesus Jared Recio Ozua - Grupo 4-3**
+
+## Actividad 5 — Criterio de conservación de bitácoras
+
+### Matriz de conservación propuesta
+
+| Registro | Ubicación actual | Riesgo de pérdida observado | Sensibilidad | Periodo propuesto | Justificación | Dónde se conserva | Quién puede leerlo | Acción al vencer |
+|---|---|---|---|---|---|---|---|---|
+| **Accesos de PostgreSQL** | Archivo del colector (`pg_current_logfile()`) | Rotación del archivo; reinstalación o recreación del servidor | Media (contiene usuarios, IPs y horarios) | 90 días en línea + 12 meses en archivo histórico | Permite investigar accesos indebidos y atender revisiones trimestrales o anuales | Repositorio externo de bitácoras (solo lectura) con hash SHA-256 | DBA y Auditoría Interna / Seguridad | Eliminación segura documentada |
+| **Cambios de privilegios y estructura** | Archivo del colector (`log_statement = 'mod'`) | Rotación del archivo; exposición de secretos (contraseñas en texto plano) si no se sanitiza | Alta (puede incluir credenciales en `CREATE ROLE`) | 24 meses (plazo a confirmar con el área jurídica según normativa de auditoría interna/fiscal) | Los cambios de privilegios y esquema son eventos críticos para conciliación de cambios (POL-06) | Repositorio externo cifrado y sanitizado (`<REDACTED>`), con hash SHA-256 | Auditoría Interna / Seguridad y DBA | Eliminación segura tras acta de cierre de auditoría |
+| **Modificaciones de datos (`log_statement = 'mod'`)** | Archivo del colector | Rotación del archivo; alto volumen en producción | Alta (contiene valores de datos personales en sentencias `INSERT`/`UPDATE`) | 90 días en línea + 6 meses en archivo histórico (plazo a confirmar con el área jurídica por protección de datos personales) | Cubre investigaciones operativas recientes sin acumular indefinidamente datos personales en texto plano | Repositorio externo cifrado con hash SHA-256 | DBA y Auditoría Interna / Seguridad | Eliminación segura |
+| **`auditoria.cambios_clientes`** | Tabla en `comercial` | Desactivación del disparador por el administrador; borrado o pérdida de la base | Alta (contiene datos personales completos en `valores_antes` y `valores_despues`) | 12 meses en línea; archivo histórico a confirmar con el área jurídica (revisar conflicto entre retención de auditoría y derecho de supresión/cancelación de datos personales) | Necesaria para reconstruir valores anteriores ante incidentes como cambios indebidos de RFC | En base `comercial` (esquema `auditoria`) y exportación periódica cifrada con hash | Auditoría Interna (solo lectura) y DBA | Depuración o anonimización de datos personales aprobada por Auditoría y Jurídico |
+| **Bitácora de `mongod`** | `systemLog.path` (`mongod.log`); `getLog` solo en memoria | Reinicio del servicio vacía `getLog`; límite de 1024 eventos en memoria; rotación de archivo | Media (usuarios, IPs, intentos fallidos y cambios del perfilador) | 90 días en línea + 12 meses en archivo histórico | Permite correlacionar accesos y cambios de configuración del perfilador entre reinicios | Archivo persistente en disco (`logAppend: true`) + respaldo externo con hash SHA-256 | DBA y Auditoría Interna / Seguridad | Eliminación segura |
+| **`system.profile`** | Colección limitada de 1 MB en `comercial` | Se sobrescribe sola al llenarse; el nivel de perfilado vuelve a `0` tras reinicio | Alta (contiene filtros y datos personales en texto plano) | Volátil en motor; exportación diaria conservada por 90 días | Es un mecanismo de diagnóstico volátil; exportarlo permite trazabilidad operativa temporal sin retener datos personales de más | Exportaciones JSON externas cifradas con hash SHA-256 | DBA y Auditoría Interna / Seguridad | Eliminación segura |
+| **Instantáneas de privilegios (MongoDB)** | `auditoria.instantaneas_privilegios` | Borrado accidental o falta de ejecución periódica del corte | Media (inventario de usuarios y roles) | 24 meses (plazo a confirmar con el área jurídica según políticas de control interno) | Control compensatorio indispensable en MongoDB Community para detectar cambios de roles entre cortes | Colección en `auditoria` + exportación periódica externa con hash SHA-256 | Auditoría Interna y DBA | Eliminación segura documentada |
+
+*(Nota sobre el conflicto de retención — LAB-01, Actividad 13: Conservar indefinidamente `auditoria.cambios_clientes` o las bitácoras con datos personales puede contradecir la obligación de eliminar datos personales cuando vence su finalidad o el titular ejerce su derecho de cancelación. Por ello, el plazo definitivo y el mecanismo de anonimización al vencer deben confirmarse con el área jurídica).*
+
+### Preguntas
+
+**1. ¿Por qué la bitácora de cambios de privilegios merece más tiempo de conservación que la de consultas rutinarias?**
+Porque los cambios de privilegios (`GRANT`, `REVOKE`, creación de roles) son eventos de **bajo volumen pero altísimo impacto en seguridad**: una elevación indebida de privilegios puede pasar desapercibida durante meses y descubrirse hasta una auditoría anual. En cambio, las consultas rutinarias generan un volumen enorme de registros con valor principalmente operativo a corto plazo.
+
+**2. ¿Qué control de integridad aplicarás a las bitácoras exportadas?**
+El cálculo y almacenamiento de **hashes criptográficos SHA-256** (por ejemplo, mediante `Get-FileHash` en Windows o `sha256sum` en Linux) inmediatamente después de exportar cada bitácora, guardando los hashes en un archivo separado y de solo lectura. Así, si alguien altera una sola línea del archivo exportado, el hash dejará de coincidir y la manipulación quedará evidenciada.
+
+**3. ¿Qué diferencia hay entre conservar una bitácora y respaldar una base de datos?**
+* **Respaldar una base de datos** busca garantizar la **disponibilidad y recuperación** del estado de los datos ante fallos, borrados o desastres (su mecanismo técnico se verá en la Unidad V).
+* **Conservar una bitácora** busca preservar **evidencia histórica e inmutable** de *qué ocurrió, quién lo hizo y cuándo* a lo largo del tiempo, incluso si los datos actuales en la base ya cambiaron o fueron restaurados.
